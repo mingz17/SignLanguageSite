@@ -1,0 +1,762 @@
+/* リセット・基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Dela Gothic One", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* フォント読み込み */
+@font-face {
+    font-family: "Dela Gothic One";
+    src: local("Dela Gothic One"), local("DelaGothicOne-Regular");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* レイアウト設定 */
+.main-content {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* index.html */
+/* 指文字画像スライダー */
+.finger-slider {
+    width: 100%;
+    height: 120px;
+    background-color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.slider-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slider-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    animation: slide 30s linear infinite;
+    will-change: transform;
+}
+
+.slider-image {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0 20px;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ヘッダー */
+.header {
+    position: relative;
+    z-index: 10;
+}
+
+.header-nav {
+    display: flex;
+    gap: 20px;
+    padding: 20px 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight:lighter;
+    transition: opacity 0.3s;
+}
+
+.nav-link:hover {
+    opacity: 0.7;
+}
+
+/* ヒーローセクション */
+.hero {
+    background-color: #FF7D59;
+    height: auto;
+    padding: 80px 20px 60px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    background-color: #FFFAEE;
+    border-radius: 0 0 80px 80px;
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    position: relative;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.hero-bubble {
+    position: relative;
+    margin-left: auto;
+}
+
+.bubble-text {
+    background-image: url("images/biscuit.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    padding: 40px 50px;
+    display: inline-block;
+    filter: drop-shadow(0 8px 10px rgba(122, 90, 59, 0.4));
+    background-color: transparent;
+    font-size: 25px;
+    color: #FF7D59;
+    font-weight: lighter;
+    line-height: 1.4;
+}
+
+.hero-title {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: clamp(48px, 12vw, 120px);
+    font-weight: lighter;
+    color: #FF7D59;
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.12em;
+    margin: 0;
+    text-align: center;
+    line-height: 1.2;
+    display: block;
+    white-space: normal;
+    font-feature-settings: "palt";
+}
+
+
+/* 名前制作セクション */
+.name-maker {
+    background-color: #FFBDE8;
+    padding: 120px 20px;
+    margin: 0;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+}
+
+.name-maker.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.name-maker-inner {
+    background-color: #FFFAE0;
+    border-radius: 550px 550px 0 0;
+    width: 100%;
+    max-width: 1000px;
+    padding: 140px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(
+        90deg,
+        #FF7D59 0%,
+        #F9AB94 50%,
+        hsl(321, 100%, 72%) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.6);
+    filter: contrast(1.1) saturate(1.2);
+}
+
+.section-instruction {
+    font-size: 24px;
+    color: #000;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.input-container {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.name-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 20px;
+    font-size: 18px;
+    border: 2px solid #E0E0E0;
+    border-radius: 15px;
+    background-color: #FFF;
+    color: #000;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.name-input:focus {
+    border-color: #FF7D59;
+}
+
+.name-input::placeholder {
+    color: #999;
+}
+
+.result-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.result-arrow {
+    color: #000;
+    font-size: 24px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.result-container {
+    padding: 30px;
+    background-color: #FFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 15px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.result-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* dictionaryセクション（） */
+.dictionary {
+    background-color: #FFEDE9;
+    border-radius: 40px;
+    padding: 50px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    isolation: isolate;
+}
+
+/* カテゴリーリンクセクション */
+.category-links {
+    background-color: #FFFAEE;
+    padding: 60px 20px;
+    isolation: isolate;
+    width: 100%;
+}
+
+.category-links-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.category-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 100px 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ずかんカード */
+.category-link-zukan {
+    background-color: #9AB0EC;
+    border-radius: 0 0 200px 0;
+}
+
+/* なまえカード */
+.category-link-name {
+    background-color: #FFBDE8;
+    border-radius: 0 0 200px 0;
+}
+
+/* 指文字カード */
+.category-link-finger {
+    background-color: #FEDD93;
+    border-radius: 0 200px 0 0;
+}
+
+.category-link-zukan02 {
+    background-color: #9AB0EC;
+    border-radius: 0 200px 0 0;
+}
+
+.category-title {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 64px;
+    color: #FFF;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.05em;
+}
+
+.category-more {
+    background-color: #D2D05F;
+    color: #000;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 15px 40px 15px 25px;
+    border-radius: 0 25px 25px 0;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.category-more::after {
+    content: "→";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+
+/* フッター */
+.footer {
+    background-color: #FF7D59;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-link {
+    color: #FFF;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.footer-link:hover {
+    opacity: 0.7;
+}
+
+.footer-text {
+    color: #FFF;
+    font-size: 14px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ずかんページ */
+.dictionary-section {
+    background-color: #FF7D59;
+    /* background-image: url("images/dictionary-back.png"); */
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% auto;
+    padding: 70px 40px 120px;
+    margin-bottom: 30px;
+    /* isolation: isolate; */
+}
+
+.page-title {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 46px;
+    color: #FF7D59;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.15);
+    -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.253);
+    background-image: url("images/biscuit.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    padding: 60px 50px;
+    display: block;
+    width: fit-content;
+    filter: drop-shadow(0 8px 10px rgba(122, 90, 59, 0.4));
+    background-color: transparent;
+    text-align: center;
+    margin: 0 auto 40px;
+}
+
+.dictionary-panel {
+    background-image: url("images/dictionary-back.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 100%;
+    padding: 120px 50px 140px;
+    max-width: 1600px;
+    margin: 0 auto 60px;
+    box-sizing: border-box;
+}
+
+
+#dictionary {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dictionary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 180px);
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+.dictionary-item {
+    background-color: #FFF;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    width: 180px;
+    height: 200px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.dictionary-item:hover {
+    transform: translateY(-5px);
+    z-index: 10;
+}
+
+.dictionary-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: filter 0.2s ease;
+}
+
+.dictionary-item .char {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.card-title {
+    white-space: nowrap;
+}
+
+.description-box {
+    width: fit-content;
+    margin: 30px auto;
+    padding: 20px 30px;
+    background: #FFF;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    max-width: 800px;
+}
+
+.description-box h2 {
+    color: #FF7D59;
+    margin-bottom: 10px;
+}
+
+.description-box p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.dictionary-item:hover img {
+    filter: brightness(1.06) saturate(1.05);
+}
+
+.dictionary-item:hover .char {
+    color: #FF7D59;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 指文字について　ページ */
+.finger-page {
+    background-color: #FF7D59;
+    min-height: 100vh;
+}
+
+.finger-section {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    padding: 60px 40px 30px;
+    margin-bottom: 30px;
+    isolation: isolate;
+}
+
+.finger-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.finger-block {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    background-image: url("images/finger-back.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 100%;
+    padding: 120px 50px 160px;
+    box-sizing: border-box;
+}
+
+.finger-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    text-align: left;
+    margin: 0 auto;
+}
+
+.finger-page-title {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 46px;
+    color: #FF7D59;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.15);
+    -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.253);
+    
+    background-image: url("images/biscuit.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    padding: 60px 50px;
+    display: block;
+    width: fit-content;
+    filter: drop-shadow(0 8px 10px rgba(122, 90, 59, 0.4));
+    background-color: transparent;
+    text-align: center;
+    margin: 0 auto 60px;
+}
+.finger-content h2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    color: #FF7D59;
+    letter-spacing: 0.05em;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.15);
+    -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.253);
+    margin: 40px 0 0;
+    margin-left: clamp(16px, 5vw, 100px);
+    margin-right: clamp(16px, 5vw, 100px);
+}
+
+.finger-content-text {
+    text-align: left;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #333;
+    line-height: 1.9;
+    flex-basis: 100%;
+    margin: 20px 0 24px;
+    margin-left: clamp(16px, 5vw, 100px);
+    margin-right: clamp(16px, 5vw, 100px);
+}
+.finger-content-text-last {
+    margin-bottom: 40px;
+}
+
+
+/* hero-title ぽよん → 停止 アニメーション */
+.anim-box.poyoyon2 {
+    animation: poyoyon2 3s ease-in-out infinite;
+}
+
+@keyframes poyoyon2 {
+    0% {
+        transform: scale(1, 1) translate(0, 0);
+    }
+    15% {
+        transform: scale(0.98, 0.9) translate(0, 5px);
+    }
+    30% {
+        transform: scale(1.02, 1) translate(0, 8px);
+    }
+    50% {
+        transform: scale(0.98, 1.05) translate(0, -8px);
+    }
+    60% {
+        transform: scale(1, 1) translate(0, 0);
+    }
+    100% {
+        transform: scale(1, 1) translate(0, 0);
+    }
+}
+
+/* dictionary.html ずかんレイアウト */
+.zukan-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.zukan-row {
+    display: grid;
+    gap: 16px;
+}
+
+.zukan-row-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.zukan-row-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.zukan-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.zukan-card {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 日本語の不自然な改行を防ぐ */
+.dictionary-item,
+.dictionary-item * {
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+}
+
+.dictionary-balloon {
+    position: absolute;
+    left: 50%;
+    top: 142px;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #FF7D59;
+    color: #FF7D59;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 12px 18px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 100;
+}
+
+.dictionary-balloon::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-style: solid;
+    border-width: 0 6px 6px;
+    border-color: transparent transparent #FF7D59;
+}
+
+.dictionary-item:hover .dictionary-balloon {
+    opacity: 1;
+    visibility: visible;
+}

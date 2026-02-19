@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指文字ずかん</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 指文字画像スライダー -->
+    <section class="finger-slider">
+        <div class="slider-container">
+            <div class="slider-track">
+                <img src="images/1.jpeg" alt="指文字1" class="slider-image">
+                <img src="images/2.jpeg" alt="指文字2" class="slider-image">
+                <img src="images/3.jpeg" alt="指文字3" class="slider-image">
+                <img src="images/4.jpeg" alt="指文字4" class="slider-image">
+                <img src="images/5.jpeg" alt="指文字5" class="slider-image">
+                <img src="images/6.jpeg" alt="指文字6" class="slider-image">
+                <img src="images/7.jpeg" alt="指文字7" class="slider-image">
+                <img src="images/8.jpeg" alt="指文字8" class="slider-image">
+                <img src="images/9.jpeg" alt="指文字9" class="slider-image">
+                <img src="images/10.jpeg" alt="指文字10" class="slider-image">
+                <img src="images/11.jpeg" alt="指文字11" class="slider-image">
+                <img src="images/12.jpeg" alt="指文字12" class="slider-image">
+                <img src="images/13.jpeg" alt="指文字13" class="slider-image">
+                <img src="images/14.jpeg" alt="指文字14" class="slider-image">
+                <img src="images/15.jpeg" alt="指文字15" class="slider-image">
+                <img src="images/16.jpeg" alt="指文字16" class="slider-image">
+                <img src="images/17.jpeg" alt="指文字17" class="slider-image">
+                <img src="images/18.jpeg" alt="指文字18" class="slider-image">
+                <img src="images/19.jpeg" alt="指文字19" class="slider-image">
+                <img src="images/20.jpeg" alt="指文字20" class="slider-image">
+                <img src="images/21.jpeg" alt="指文字21" class="slider-image">
+                <img src="images/22.jpeg" alt="指文字22" class="slider-image">
+                <img src="images/23.jpeg" alt="指文字23" class="slider-image">
+                <!-- 2回目のセット（ループ用） -->
+                <img src="images/1.jpeg" alt="指文字1" class="slider-image">
+                <img src="images/2.jpeg" alt="指文字2" class="slider-image">
+                <img src="images/3.jpeg" alt="指文字3" class="slider-image">
+                <img src="images/4.jpeg" alt="指文字4" class="slider-image">
+                <img src="images/5.jpeg" alt="指文字5" class="slider-image">
+                <img src="images/6.jpeg" alt="指文字6" class="slider-image">
+                <img src="images/7.jpeg" alt="指文字7" class="slider-image">
+                <img src="images/8.jpeg" alt="指文字8" class="slider-image">
+                <img src="images/9.jpeg" alt="指文字9" class="slider-image">
+                <img src="images/10.jpeg" alt="指文字10" class="slider-image">
+                <img src="images/11.jpeg" alt="指文字11" class="slider-image">
+                <img src="images/12.jpeg" alt="指文字12" class="slider-image">
+                <img src="images/13.jpeg" alt="指文字13" class="slider-image">
+                <img src="images/14.jpeg" alt="指文字14" class="slider-image">
+                <img src="images/15.jpeg" alt="指文字15" class="slider-image">
+                <img src="images/16.jpeg" alt="指文字16" class="slider-image">
+                <img src="images/17.jpeg" alt="指文字17" class="slider-image">
+                <img src="images/18.jpeg" alt="指文字18" class="slider-image">
+                <img src="images/19.jpeg" alt="指文字19" class="slider-image">
+                <img src="images/20.jpeg" alt="指文字20" class="slider-image">
+                <img src="images/21.jpeg" alt="指文字21" class="slider-image">
+                <img src="images/22.jpeg" alt="指文字22" class="slider-image">
+                <img src="images/23.jpeg" alt="指文字23" class="slider-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">TOP</a>
+            <a href="dictionary.html" class="nav-link">ずかん</a>
+            <a href="finger.html" class="nav-link">指文字</a>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        <!-- ヒーローセクション -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="hero-bubble">
+                        <p class="bubble-text">その名前<br>
+                        指で伝えてみない?</p>
+                    </div>
+                    <h1 class="hero-title anim-box poyoyon2">指文字ずかん</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- 名前を作ってみるセクション -->
+        <section class="name-maker">
+            <div class="name-maker-inner">
+                <h2 class="section-title">名前を作ってみる</h2>
+                <p class="section-instruction">知りたい名前を ひらがな で入力して、</p>
+                <p class="section-instruction">出てきた手の形をマネしてみよう!</p>
+                
+                <div class="input-container">
+                    <input type="text" id="name-input" class="name-input" placeholder="ひらがなで名前をいれてね" maxlength="10">
+                </div>
+                
+                <div class="result-wrapper">
+                    <div class="result-arrow">▼</div>
+                    <div id="result-container" class="result-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- カテゴリーリンクセクション -->
+        <section class="category-links">
+            <div class="category-links-inner">
+                <a href="dictionary.html" class="category-link category-link-zukan">
+                    <span class="category-title">ずかん</span>
+                    <span class="category-more">MORE</span>
+                </a>
+                <a href="finger.html" class="category-link category-link-finger">
+                    <span class="category-title">指文字</span>
+                    <span class="category-more">MORE</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <nav class="footer-nav">
+            <a href="index.html" class="footer-link">TOP</a>
+            <a href="dictionary.html" class="footer-link">ずかん</a>
+            <a href="finger.html" class="footer-link">指文字</a>
+        </nav>
+        <p class="footer-text">© 2026 指文字ずかん　|　Created by Yuka Adachi
+</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
